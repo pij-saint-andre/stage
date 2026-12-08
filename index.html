@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-GNQ/qVrCqgpjH6WlBYuoRJ7JiJzgtf1+KQD+N5k2QBk='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-y+VCC5Y43+7AxOK7kywwjdUk+hhoufCnBDjyX69EMSI='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14432C">
@@ -3018,7 +3018,7 @@ function listeHtml(){
     (items.length?items.map(function(s,i){
       var sec=sectorOf(s.secteur), a=addr(s), l='';
       if(s.tel) l+='<a class="lk call" href="tel:'+esc(s.tel.replace(/[^\d+]/g,''))+'">📞 '+esc(s.tel)+'</a>';
-      if(s.email) l+='<a class="lk" href="mailto:'+esc(s.email)+'">✉️ Écrire</a>';
+      if(s.email && /^[^@\s<>"'?&]+@[^@\s<>"'?&]+\.[a-z]{2,}$/i.test(s.email)) l+='<a class="lk" href="mailto:'+esc(s.email)+'">✉️ Écrire</a>';
       if(a) l+='<a class="lk" href="https://www.google.com/maps/search/?api=1&amp;query='+esc(encodeURIComponent(s.nom+', '+a))+'" target="_blank" rel="noopener">📍 Y aller</a>';
       return '<div class="rc-item" style="'+colorVars(sec)+'"><span class="rc-num">'+(i+1)+'</span><div class="rc-body">'+
         '<div class="rc-name">'+esc(s.nom)+'</div>'+(s.activite?'<div class="rc-act">'+sec.emoji+' '+esc(s.activite)+'</div>':'')+
